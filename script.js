@@ -1,32 +1,30 @@
-let relayStatus = true;
-let isCharging = false;
+let isSystemActive = true;
 
-function toggleRelay() {
-    relayStatus = !relayStatus;
-    const btn = document.getElementById('relay-btn');
-    const log = document.getElementById('log-text');
+function toggleIsolator() {
+    const isolatorBtn = document.getElementById('isolator-btn');
+    const voltDisplay = document.getElementById('volt-val');
+    const batteryFill = document.getElementById('fill');
+    const statusText = document.getElementById('status-msg');
 
-    if (relayStatus) {
-        btn.innerText = "System: ON";
-        btn.style.borderColor = "#38bdf8";
-        log.innerText = "Relay closed. Powering load.";
+    isSystemActive = !isSystemActive;
+
+    if (!isSystemActive) {
+        // EMERGENCY CUTOFF STATE
+        isolatorBtn.classList.add('active-danger');
+        isolatorBtn.innerText = "SYSTEM OFFLINE";
+        voltDisplay.innerText = "0.0V";
+        batteryFill.style.background = "linear-gradient(90deg, #ff3131, #8b0000)";
+        batteryFill.style.boxShadow = "0 0 20px #ff3131";
+        statusText.innerText = "WARNING: Isolator Disconnected";
+        statusText.style.color = "#ff3131";
     } else {
-        btn.innerText = "System: OFF";
-        btn.style.borderColor = "#ef4444";
-        log.innerText = "EMERGENCY SHUTDOWN: Relay opened.";
-    }
-}
-
-function toggleCharge() {
-    isCharging = !isCharging;
-    const btn = document.getElementById('charge-btn');
-    const bar = document.getElementById('battery-bar');
-
-    if (isCharging) {
-        btn.innerText = "Status: Charging";
-        bar.style.boxShadow = "0 0 15px #4ade80";
-    } else {
-        btn.innerText = "Status: Discharging";
-        bar.style.boxShadow = "none";
+        // NORMAL OPERATING STATE
+        isolatorBtn.classList.remove('active-danger');
+        isolatorBtn.innerText = "ISOLATOR: ON";
+        voltDisplay.innerText = "12.6V";
+        batteryFill.style.background = "linear-gradient(90deg, #00f2ff, #39ff14)";
+        batteryFill.style.boxShadow = "0 0 15px rgba(0, 242, 255, 0.4)";
+        statusText.innerText = "System Healthy: Monitoring Cells";
+        statusText.style.color = "#8892b0";
     }
 }

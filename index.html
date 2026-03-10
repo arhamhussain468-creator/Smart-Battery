@@ -1,32 +1,56 @@
-<div class="dashboard">
-    <h1 class="main-title">Smart Battery System</h1>
+<!DOCTYPE html>
+<html lang="en">
 
-    <div class="stats-grid">
-        <div class="card">
-            <div class="label">Voltage</div>
-            <div class="value">12.6V</div>
-        </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart BMS Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 
-        <div class="card">
-            <div class="label">Current</div>
-            <div class="value">1.42A</div>
-        </div>
-
-        <div class="card">
-            <div class="label">Temp</div>
-            <div class="value">32°C</div>
-        </div>
-
-        <div class="card battery-section">
-            <div class="label">Current Charge: <span id="perc-text">85%</span></div>
-            <div class="battery-housing">
-                <div id="fill" class="battery-fill" style="width: 85%;"></div>
-            </div>
-        </div>
-    </div>
+<body>
+    <div class="value" id="volt-val">12.6V</div>
 
     <div class="btn-group">
-        <button class="btn active" onclick="this.classList.toggle('active')">Isolator</button>
-        <button class="btn" onclick="this.classList.toggle('active')">Balance Cells</button>
+        <button id="isolator-btn" class="btn" onclick="toggleIsolator()">Isolator: ON</button>
     </div>
-</div>
+
+    <p id="status-msg" style="margin-top: 20px; font-size: 0.8rem; color: #8892b0;">System Healthy: Monitoring Cells</p>
+
+    <div class="dashboard">
+        <h1 class="main-title">Smart Battery System</h1>
+
+        <div class="stats-grid">
+            <div class="card">
+                <div class="label">Voltage</div>
+                <div class="value">12.6V</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Current</div>
+                <div class="value">1.42A</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Temp</div>
+                <div class="value">32°C</div>
+            </div>
+
+            <div class="card battery-section">
+                <div class="label">Current Charge: <span id="perc-text">85%</span></div>
+                <div class="battery-housing">
+                    <div id="fill" class="battery-fill" style="width: 85%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn isolator" onclick="this.classList.toggle('active')">Isolator</button>
+            <button class="btn" onclick="this.classList.toggle('active')">Balance Cells</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
