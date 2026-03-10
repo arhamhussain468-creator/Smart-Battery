@@ -1,32 +1,32 @@
-<div class="dashboard-container">
-    <h2>BMS Core v1.0</h2>
+<div class="dashboard">
+    <h1 class="main-title">Smart Battery System</h1>
 
     <div class="stats-grid">
-        <div class="stat-card">
-            <h3>PACK VOLTAGE</h3>
-            <p id="volt-display">12.64V</p>
+        <div class="card">
+            <div class="label">Voltage</div>
+            <div class="value">12.6V</div>
         </div>
-        <div class="stat-card">
-            <h3>CURRENT DRAW</h3>
-            <p id="amp-display">0.85A</p>
+
+        <div class="card">
+            <div class="label">Current</div>
+            <div class="value">1.42A</div>
         </div>
-        <div class="stat-card">
-            <h3>CHARGE LEVEL</h3>
-            <div class="battery-level-container">
-                <div id="battery-bar" style="width: 85%;"></div>
+
+        <div class="card">
+            <div class="label">Temp</div>
+            <div class="value">32°C</div>
+        </div>
+
+        <div class="card battery-section">
+            <div class="label">Current Charge: <span id="perc-text">85%</span></div>
+            <div class="battery-housing">
+                <div id="fill" class="battery-fill" style="width: 85%;"></div>
             </div>
-            <p id="perc-display">85%</p>
         </div>
     </div>
 
-    <div class="controls">
-        <button id="relay-btn" class="toggle-btn" onclick="toggleRelay()">ISOLATOR: ON</button>
-        <button id="charge-btn" class="toggle-btn" onclick="toggleCharge()">MODE: DISCHARGE</button>
-    </div>
-
-    <div id="system-log">
-        > system_init: SUCCESS <br>
-        > monitoring_cells: ACTIVE <br>
-        > <span id="log-text">All cells balanced.</span>
+    <div class="btn-group">
+        <button class="btn active" onclick="this.classList.toggle('active')">Isolator</button>
+        <button class="btn" onclick="this.classList.toggle('active')">Balance Cells</button>
     </div>
 </div>
